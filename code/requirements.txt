@@ -1,0 +1,12 @@
+# AgroVision Bot - asılılıqlar (dependencies)
+# ------------------------------------------
+# Raspberry Pi 5 (robot) üçün:
+ultralytics>=8.0.0        # YOLOv8 model
+opencv-python>=4.8.0      # Görüntü emalı
+pyrealsense2>=2.53.0      # Intel RealSense D455
+pyserial>=3.5             # Arduino Serial əlaqə
+requests>=2.31.0          # HTTP sorğular
+numpy>=1.24.0
+
+# Backend (Django) üçün:
+django>=4.2.0

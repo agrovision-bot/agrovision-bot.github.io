@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroVision Bot — İdarəetmə paneli</title>
+    <style>
+        :root {
+            --green: #2e7d32;
+            --green-dark: #1b5e20;
+            --green-light: #43a047;
+            --bg: #f5f9f5;
+            --card: #ffffff;
+            --text: #212121;
+            --muted: #6b7b6b;
+            --danger: #c62828;
+            --warn: #ef6c00;
+            --border: #e0e8e0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+        .topbar {
+            background: var(--green-dark);
+            color: #fff;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .topbar h1 { font-size: 20px; font-weight: 700; }
+        .topbar span { opacity: .85; font-size: 14px; }
+        .container { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+        .card h2 { font-size: 17px; margin-bottom: 14px; color: var(--green-dark); }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .15s;
+        }
+        .btn-primary { background: var(--green); color: #fff; }
+        .btn-primary:hover { background: var(--green-dark); }
+        .btn-outline { background: transparent; color: var(--green-dark); border: 1.5px solid var(--green); }
+        .btn-outline:hover { background: var(--bg); }
+        .btn:disabled { opacity: .5; cursor: not-allowed; }
+        .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+        .status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .status-saglam { background: #e8f5e9; color: var(--green-dark); }
+        .status-xestelik_var { background: #fff3e0; color: var(--warn); }
+        .status-terevverici_var { background: #ffebee; color: var(--danger); }
+        .meta { color: var(--muted); font-size: 14px; margin-top: 8px; }
+        .result-img { max-width: 100%; border-radius: 8px; border: 1px solid var(--border); margin-top: 12px; }
+        .history { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .history th, .history td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+        .history th { color: var(--muted); font-weight: 600; }
+        .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+        .dot-green { background: var(--green-light); }
+        .dot-orange { background: var(--warn); }
+        .dot-red { background: var(--danger); }
+        .flash { padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 14px; display: none; }
+        .flash-ok { background: #e8f5e9; color: var(--green-dark); display: block; }
+        .flash-err { background: #ffebee; color: var(--danger); display: block; }
+        .kv { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+        .tag { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 3px 10px; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#a5d6a7" stroke-width="2">
+        <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>
+        <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/>
+    </svg>
+    <div>
+        <h1>AgroVision Bot</h1>
+        <span>Bitki monitorinqi idarəetmə paneli</span>
+    </div>
+</div>
+
+<div class="container">
+
+    <div id="flash" class="flash"></div>
+
+    <!-- Detekt -->
+    <div class="card">
+        <h2>Detekt</h2>
+        <p class="meta">Robot kameradan kadr alır və YOLOv8 modeli ilə bitki əlamətlərini təhlil edir.</p>
+        <div class="controls">
+            <button class="btn btn-primary" id="btnDetect" onclick="runDetect()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>
+                </svg>
+                Detect
+            </button>
+        </div>
+        <div id="detectResult" style="margin-top:16px;"></div>
+    </div>
+
+    <!-- Hərəkət -->
+    <div class="card">
+        <h2>Robot hərəkəti</h2>
+        <p class="meta">Arduino vasitəsilə robotun hərəkət istiqamətini idarə edin.</p>
+        <div class="controls">
+            <button class="btn btn-outline" onclick="sendCommand('F')">İrəli (F)</button>
+            <button class="btn btn-outline" onclick="sendCommand('B')">Geri (B)</button>
+            <button class="btn btn-outline" onclick="sendCommand('L')">Sol (L)</button>
+            <button class="btn btn-outline" onclick="sendCommand('R')">Sağ (R)</button>
+            <button class="btn btn-outline" onclick="sendCommand('S')">Dayan (S)</button>
+        </div>
+    </div>
+
+    <!-- Tarixçə -->
+    <div class="card">
+        <h2>Detekt tarixçəsi</h2>
+        <table class="history">
+            <thead>
+                <tr><th>Tarix</th><th>Status</th><th>Obyekt sayı</th><th>Siniflar</th></tr>
+            </thead>
+            <tbody id="historyBody">
+                <tr><td colspan="4" class="meta">Yüklənir...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+    // ---------- köməkçi funksiyalar ----------
+    function showFlash(msg, ok) {
+        var f = document.getElementById('flash');
+        f.textContent = msg;
+        f.className = 'flash ' + (ok ? 'flash-ok' : 'flash-err');
+        setTimeout(function () { f.className = 'flash'; }, 4000);
+    }
+
+    function statusLabel(s) {
+        if (s === 'saglam') return 'Sağlam';
+        if (s === 'xestelik_var') return 'Xəstəlik əlaməti';
+        if (s === 'terevverici_var') return 'Zərərverici (unlu bit)';
+        return s;
+    }
+
+    function statusClass(s) {
+        if (s === 'saglam') return 'status-saglam';
+        if (s === 'xestelik_var') return 'status-xestelik_var';
+        return 'status-terevverici_var';
+    }
+
+    function dotClass(s) {
+        if (s === 'saglam') return 'dot-green';
+        if (s === 'xestelik_var') return 'dot-orange';
+        return 'dot-red';
+    }
+
+    // ---------- Detekt ----------
+    function runDetect() {
+        var btn = document.getElementById('btnDetect');
+        btn.disabled = true;
+        btn.textContent = 'Təhlil edilir...';
+
+        fetch('/api/command/set/', {
+            method: 'POST',
+            headers: { 'X-CSRFToken': getCookie('csrftoken') },
+            body: 'command=detect'
+        })
+        .then(function (r) { return r.json(); })
+        .then(function () {
+            showFlash('Detekt əmri göndərildi. Nəticə gözlənilir...', true);
+            setTimeout(loadLatest, 3000);
+        })
+        .catch(function () { showFlash('Əmr göndərilə bilmədi', false); })
+        .finally(function () {
+            btn.disabled = false;
+            btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg> Detect';
+        });
+    }
+
+    // ---------- Ən son nəticə ----------
+    function loadLatest() {
+        fetch('/api/results/latest/')
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+                var box = document.getElementById('detectResult');
+                if (!d.result) { box.innerHTML = '<p class="meta">Hələ detekt nəticəsi yoxdur.</p>'; return; }
+                var r = d.result;
+                var html = '<span class="status ' + statusClass(r.status) + '">'
+                    + '<span class="dot ' + dotClass(r.status) + '"></span>'
+                    + statusLabel(r.status) + '</span>'
+                    + '<p class="meta">Tarix: ' + r.created_at + ' &nbsp;|&nbsp; Aşkarlanan obyekt: <strong>' + r.total + '</strong></p>';
+                if (r.classes && r.classes.length) {
+                    html += '<div class="kv">';
+                    r.classes.forEach(function (c) { html += '<span class="tag">' + c + '</span>'; });
+                    html += '</div>';
+                }
+                box.innerHTML = html;
+            })
+            .catch(function () {});
+    }
+
+    // ---------- Tarixçə ----------
+    function loadHistory() {
+        fetch('/api/results/')
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+                var body = document.getElementById('historyBody');
+                if (!d.results.length) {
+                    body.innerHTML = '<tr><td colspan="4" class="meta">Nəticə yoxdur</td></tr>';
+                    return;
+                }
+                body.innerHTML = d.results.map(function (r) {
+                    return '<tr><td>' + r.created_at + '</td>'
+                        + '<td><span class="status ' + statusClass(r.status) + '">'
+                        + '<span class="dot ' + dotClass(r.status) + '"></span>'
+                        + statusLabel(r.status) + '</span></td>'
+                        + '<td>' + r.total + '</td>'
+                        + '<td>' + (r.classes || []).join(', ') + '</td></tr>';
+                }).join('');
+            })
+            .catch(function () {});
+    }
+
+    // ---------- Əmr ----------
+    function sendCommand(cmd) {
+        fetch('/api/command/set/', {
+            method: 'POST',
+            headers: { 'X-CSRFToken': getCookie('csrftoken') },
+            body: 'command=' + cmd
+        })
+        .then(function () { showFlash('Əmr göndərildi: ' + cmd, true); })
+        .catch(function () { showFlash('Əmr göndərilə bilmədi', false); });
+    }
+
+    // ---------- CSRF ----------
+    function getCookie(name) {
+        var m = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
+        return m ? m.pop() : '';
+    }
+
+    // ---------- İlkin yükləmə ----------
+    loadLatest();
+    loadHistory();
+    setInterval(loadLatest, 5000);
+    setInterval(loadHistory, 5000);
+</script>
+
+</body>
+</html>
