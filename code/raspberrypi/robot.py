@@ -107,7 +107,7 @@ class AgroVisionRobot:
                 "classes": json.dumps(result["classes"]),
                 "detections": json.dumps(result["detections"]),
             }
-            r = requests.post(f"{DJANGO_URL}/api/results/", data=payload, timeout=5)
+            r = requests.post(f"{DJANGO_URL}/api/results/add/", data=payload, timeout=5)
             print(f"Backend cavabı: {r.status_code}")
             return r.status_code == 200
         except Exception as e:
