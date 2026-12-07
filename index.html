@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AgroVision Bot — Bitkilərdə xəstəlik və zərərvericiləri avtomatik müəyyən edən avtonom mobil robot platforması. YOLOv8, Raspberry Pi 5 və Intel RealSense D455 texnologiyaları ilə.">
+    <meta name="keywords" content="AgroVision Bot, bitki monitorinqi, xəstəlik aşkarlama, YOLOv8, Planococcus citri, unlu bit, aqrar texnologiya">
+    <meta name="author" content="AgroVision Bot">
+    <meta name="theme-color" content="#2e7d32">
+    <title>AgroVision Bot — Avtonom Bitki Monitorinqi Robotu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="nav-logo">
+                <img src="assets/logo.svg" alt="AgroVision Bot logosu" class="logo-icon">
+                <span class="logo-text">AgroVision <span class="logo-accent">Bot</span></span>
+            </a>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#about" class="nav-link">Haqqında</a>
+                <a href="#problem" class="nav-link">Problem</a>
+                <a href="#solution" class="nav-link">Həll</a>
+                <a href="#tech" class="nav-link">Texnika</a>
+                <a href="#ai" class="nav-link">AI Model</a>
+                <a href="#results" class="nav-link">Nəticələr</a>
+                <a href="#future" class="nav-link">Gələcək</a>
+                <a href="#contact" class="nav-link">Əlaqə</a>
+            </nav>
+            <button class="nav-toggle" id="navToggle" aria-label="Menyunu aç/bağla">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+        <div class="hero-bg-pattern"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="hero-badge">🤖 AI-powered AgriRobot</span>
+                <h1 class="hero-title">AgroVision <span class="text-gradient">Bot</span></h1>
+                <p class="hero-subtitle">Bitkilərdə xəstəlik və zərərvericiləri avtomatik müəyyənən avtonom mobil robot platforması</p>
+                <div class="hero-buttons">
+                    <a href="#about" class="btn btn-primary">Layihə haqqında məlumat</a>
+                    <a href="#tech" class="btn btn-outline">Texniki quruluş</a>
+                </div>
+            </div>
+            <div class="hero-illustration">
+                <svg class="hero-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-label="AgroVision Bot robot illüstrasiyası">
+                    <!-- Ground -->
+                    <ellipse cx="200" cy="340" rx="120" ry="20" fill="#c8e6c9" opacity="0.5"/>
+                    <!-- Tracks/wheels -->
+                    <rect x="120" y="280" width="160" height="60" rx="30" fill="#37474f"/>
+                    <circle cx="140" cy="310" r="18" fill="#546e7a"/>
+                    <circle cx="175" cy="310" r="18" fill="#546e7a"/>
+                    <circle cx="210" cy="310" r="18" fill="#546e7a"/>
+                    <circle cx="245" cy="310" r="18" fill="#546e7a"/>
+                    <circle cx="140" cy="310" r="8" fill="#78909c"/>
+                    <circle cx="175" cy="310" r="8" fill="#78909c"/>
+                    <circle cx="210" cy="310" r="8" fill="#78909c"/>
+                    <circle cx="245" cy="310" r="8" fill="#78909c"/>
+                    <!-- Body -->
+                    <rect x="130" y="180" width="140" height="110" rx="12" fill="#f5f5f5" stroke="#e0e0e0" stroke-width="2"/>
+                    <rect x="130" y="180" width="140" height="30" rx="12" fill="#43a047"/>
+                    <text x="200" y="202" text-anchor="middle" fill="white" font-size="12" font-weight="600">AgroVision</text>
+                    <!-- Camera head -->
+                    <rect x="155" y="110" width="90" height="65" rx="10" fill="#eceff1" stroke="#b0bec5" stroke-width="2"/>
+                    <rect x="160" y="125" width="35" height="28" rx="5" fill="#263238"/>
+                    <rect x="200" y="125" width="35" height="28" rx="5" fill="#263238"/>
+                    <circle cx="177" cy="139" r="10" fill="#1b5e20"/>
+                    <circle cx="217" cy="139" r="10" fill="#1b5e20"/>
+                    <circle cx="180" cy="136" r="4" fill="#43a047" class="eye-glow"/>
+                    <circle cx="220" cy="136" r="4" fill="#43a047" class="eye-glow"/>
+                    <!-- Neck -->
+                    <rect x="185" y="175" width="30" height="10" fill="#90a4ae"/>
+                    <!-- Arms -->
+                    <rect x="100" y="200" width="35" height="12" rx="6" fill="#78909c"/>
+                    <rect x="100" y="195" width="12" height="22" rx="6" fill="#546e7a"/>
+                    <rect x="265" y="200" width="35" height="12" rx="6" fill="#78909c"/>
+                    <rect x="288" y="195" width="12" height="22" rx="6" fill="#546e7a"/>
+                    <!-- Plant in hand -->
+                    <g class="plant-anim">
+                        <rect x="95" y="155" width="22" height="35" rx="3" fill="#8d6e63"/>
+                        <ellipse cx="106" cy="148" rx="16" ry="12" fill="#43a047"/>
+                        <ellipse cx="96" cy="140" rx="10" ry="8" fill="#2e7d32"/>
+                        <ellipse cx="116" cy="140" rx="10" ry="8" fill="#2e7d32"/>
+                    </g>
+                    <!-- Scanning lines -->
+                    <line x1="200" y1="80" x2="200" y2="110" stroke="#43a047" stroke-width="2" stroke-dasharray="4,4" class="scan-line"/>
+                    <line x1="180" y1="85" x2="185" y2="110" stroke="#66bb6a" stroke-width="1.5" stroke-dasharray="3,3" class="scan-line"/>
+                    <line x1="220" y1="85" x2="215" y2="110" stroke="#66bb6a" stroke-width="1.5" stroke-dasharray="3,3" class="scan-line"/>
+                    <!-- Floating particles -->
+                    <circle cx="100" cy="80" r="3" fill="#66bb6a" class="particle p1"/>
+                    <circle cx="310" cy="100" r="4" fill="#43a047" class="particle p2"/>
+                    <circle cx="80" cy="180" r="3" fill="#a5d6a7" class="particle p3"/>
+                    <circle cx="330" cy="200" r="5" fill="#66bb6a" class="particle p4"/>
+                    <!-- Signal waves -->
+                    <path d="M 250 70 Q 270 90 250 110" stroke="#ff6f00" stroke-width="2" fill="none" class="signal-wave"/>
+                    <path d="M 265 60 Q 290 85 265 115" stroke="#ff6f00" stroke-width="1.5" fill="none" opacity="0.5" class="signal-wave"/>
+                    <path d="M 280 50 Q 315 80 280 120" stroke="#ff6f00" stroke-width="1" fill="none" opacity="0.3" class="signal-wave"/>
+                </svg>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <a href="#about" class="scroll-indicator">
+                <span class="scroll-text">Aşağı keç</span>
+                <span class="scroll-arrow">↓</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section class="stats-section" id="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card reveal">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/></svg>
+                    </div>
+                    <div class="stat-number" data-target="30">0</div>
+                    <div class="stat-label">20–40% bitkiçilik itkisi</div>
+                    <p class="stat-desc">Dünya üzrə məhsul itkilərinin əsas səbəbi xəstəlik və zərərvericilərdir</p>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M15 9.5c0-1.5-1.5-2.5-3-2.5s-3 .8-3 2.3c0 3.4 6 1.6 6 4.9 0 1.5-1.5 2.8-3 2.8s-3-1-3-2.5"/></svg>
+                    </div>
+                    <div class="stat-number" data-target="220">0</div>
+                    <div class="stat-label">220 milyard $ qlobal zərər</div>
+                    <p class="stat-desc">Bitkiçilik itkilərinin qlobal iqtisadiyyata illik zərəri</p>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg>
+                    </div>
+                    <div class="stat-number" data-target="3">0</div>
+                    <div class="stat-label">3 sinif AI model</div>
+                    <p class="stat-desc">Sağlam yarpaqlar, xəstəlik əlamətləri və Planococcus citri</p>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <div class="stat-number" data-target="24">0</div>
+                    <div class="stat-label">7/24 fasiləsiz müşahidə</div>
+                    <p class="stat-desc">Davamlı monitorinq və operativ xəbərdarlıq sistemi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Layihə haqqında</span>
+                <h2 class="section-title">AgroVision Bot nədir?</h2>
+            </div>
+            <div class="about-content reveal">
+                <p class="about-text">Süni intellekt texnologiyalarına əsaslanan <strong>AgroVision Bot</strong> bitkilərdəki xəstəlik və zərərverici göstəricilərini müəyyən edən avtonom mobil robot platformasıdır. Bu təşəbbüs aqrar sektorda baş verə biləcək məhsul itkilərini minimuma endirmək üçün bitki patologiyalarının və zərərvericilərin ilkin mərhələdə müəyyənləşdirilməsini avtomatlaşdırmağı hədəfləyir. Sistemin iş prinsipi ona əsaslanır ki, üzərində Raspberry Pi 5 mikrokompüteri və Intel RealSense D455 dərinlik sensorlu kamera quraşdırılmış kompakt təkərli qurğu əkin sıraları arasında hərəkət edərək YOLOv8 neyron şəbəkəsi vasitəsilə yarpaq və gövdələrdəki yoluxma əlamətlərini analiz edir.</p>
+                <p class="about-text">Keçirilən sınaqlar zamanı yaradılmış ilkin nümunə xrizantema bitkisinin yarpaqlarında müşahidə olunan "unlu bit" (mealybug) zərərvericisini canlı rejimdə dəqiqliklə təsbit edərək xüsusi veb-interfeys vasitəsilə operatora bildiriş göndərmişdir. Tədqiqatın yekunları sübut edir ki, bu cür robotlaşdırılmış nəzarət mexanizmlərinin tətbiqi bitki infeksiyalarının genişlənməsini erkən dövrdə dayandırmağa imkan verir.</p>
+                <div class="about-highlights">
+                    <div class="highlight-item">
+                        <span class="highlight-icon">🎯</span>
+                        <div class="highlight-text">
+                            <strong>Məqsəd</strong>
+                            <span>Bitkilərin ilkin xəstəlik simptomlarını avtomatik müəyyənləşdirmək</span>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <span class="highlight-icon">🌱</span>
+                        <div class="highlight-text">
+                            <strong>Tətbiq sahəsi</strong>
+                            <span>İstixanalar, meyvə bağları və açıq əkin sahələri</span>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <span class="highlight-icon">🔬</span>
+                        <div class="highlight-text">
+                            <strong>Tədqiqat obyekti</strong>
+                            <span>Xrizantema bitkisi və Planococcus citri (unlu bit)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PROBLEM ================= -->
+    <section class="section problem-section" id="problem">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Problem</span>
+                <h2 class="section-title">Bitkiçilikdə qlobal çağırışlar</h2>
+                <p class="section-desc">Bitki sağlamlığının qorunması və fitosanitar problemlərin vaxtında müəyyənləşdirilməsi kənd təsərrüfatının qarşılaşdığı əsas çağırışlardan biridir.</p>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card reveal">
+                    <div class="problem-icon">📉</div>
+                    <h3 class="problem-title">20–40% məhsul itkisi</h3>
+                    <p class="problem-desc">Bitkiçilik məhsullarının dünya üzrə illik istehsalının təxminən 20–40 faizi xəstəliklər və zərərvericilərin təsiri nəticəsində itirilir. Bu problemin qlobal iqtisadiyyata vurduğu zərərin həcmi təqribən 220 milyard ABŞ dolları ilə qiymətləndirilir.</p>
+                </div>
+                <div class="problem-card reveal">
+                    <div class="problem-icon">👁️</div>
+                    <h3 class="problem-title">Vizual müşahidənin çətinlikləri</h3>
+                    <p class="problem-desc">Hazırda xəstəliklərin müəyyənləşdirilməsi əsasən fermerlərin vizual müşahidələri vasitəsilə həyata keçirilir. Bu metod bitkilərin fərdi xüsusiyyətlərinin insan tərəfindən qiymətləndirilməsindən asılıdır və bəzi hallarda ilkin dəyişikliklər nəzərdən qaçır.</p>
+                </div>
+                <div class="problem-card reveal">
+                    <div class="problem-icon">🚁</div>
+                    <h3 class="problem-title">Drone-ların məhdudiyyətləri</h3>
+                    <p class="problem-desc">Pilotsuz uçuş aparatları hava şəraitindən, enerji ehtiyatından və görüntülərin detallılıq səviyyəsindən asılıdır. Bitkilərin sıx yerləşdiyi sahələrdə, kiçik təsərrüfatlarda və qapalı istixanalarda onların effektiv tətbiqi müəyyən texniki çətinliklər yarada bilər.</p>
+                </div>
+            </div>
+            <div class="problem-solution-note reveal">
+                <p><strong>Alternativ yanaşma:</strong> Yerüstü avtonom robotlar əkin sıraları boyunca hərəkət edərək bitkiləri yaxın məsafədən müşahidə edə, yarpaqların daha detallı təsvirlərini əldə edə və məlumatların təhlili üçün uyğun şərait yarada bilər.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SOLUTION ================= -->
+    <section class="section solution-section" id="solution">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Həll / Konsepsiya</span>
+                <h2 class="section-title">Əsas ideya və fərziyyə</h2>
+            </div>
+            <div class="solution-content">
+                <div class="solution-text reveal">
+                    <p>Layihənin konsepsiyası bitkilərin vəziyyətini müstəqil şəkildə izləyə, vizual məlumatları təhlil edə və mümkün xəstəlik əlamətlərini müəyyənə bilən ağıllı mobil robotun hazırlanmasına əsaslanır.</p>
+                    <p>Tədqiqatın əsas fərziyyəsi budur ki, kompüter görməsi və süni intellekt alqoritmləri ilə dəstəklənən avtomatlaşdırılmış monitorinq sistemi yarpaqlarda və bitkinin digər hissələrində müşahidə olunan patoloji dəyişiklikləri insan müdaxiləsi olmadan aşkar edə bilər. Bu yanaşmanın xəstəliklərin ilkin mərhələdə müəyyən edilməsini sürətləndirəcəyi, vaxtında müdaxilə imkanlarını genişləndirəcəyi və nəticədə məhsuldarlığa mənfi təsirlərin azalmasına şərait yaradacağı ehtimal olunur.</p>
+                    <div class="walle-badge">
+                        <div class="walle-icon">🤖</div>
+                        <div class="walle-info">
+                            <h4>Wall-E Plant Doctor</h4>
+                            <p>Robotun korpusu 3D çap texnologiyası ilə hazırlanmış və dizaynında Pixar animasiyasının Wall-E obrazının vizual xüsusiyyətlərindən istifadə olunmuşdur.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="solution-features reveal">
+                    <div class="feature-item">
+                        <div class="feature-icon">🧠</div>
+                        <h4>Süni intellekt</h4>
+                        <p>YOLOv8 neyron şəbəkəsi ilə real vaxt rejimində obyekt aşkarlama</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">👁️</div>
+                        <h4>Kompüter görməsi</h4>
+                        <p>Intel RealSense D455 dərinlik sensorlu kamera ilə yaxın məsafədən detallı görüntülər</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🔗</div>
+                        <h4>Veb interfeys</h4>
+                        <p>Django və JavaScript texnologiyaları ilə uzaqdan nəzarət və operativ bildirişlər</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TECH / HARDWARE ================= -->
+    <section class="section tech-section" id="tech">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Texniki quruluş</span>
+                <h2 class="section-title">Hardware komponentləri</h2>
+                <p class="section-desc">Robotun fiziki quruluşu və istifadə olunan avadanlıqlar haqqında ətraflı məlumat.</p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-card reveal">
+                    <div class="tech-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg>
+                    </div>
+                    <h3>Raspberry Pi 5</h3>
+                    <p>Məlumatların emalı və sistemin əsas əməliyyatlarının yerinə yetirilməsi üçün mini-kompüter. Python dilində hazırlanmış proqram kamera modulundan daxil olan görüntüləri qəbul edir və YOLOv8 modelinin köməyi ilə təhlil edir.</p>
+                    <span class="tech-tag">Əsas hesablama bloku</span>
+                </div>
+                <div class="tech-card reveal">
+                    <div class="tech-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+                    </div>
+                    <h3>Intel RealSense D455</h3>
+                    <p>İki infraqırmızı dərinlik sensoru və RGB rəng sensoru ilə ətraf mühit haqqında rəng və məsafə məlumatları əldə edir. Sensorlar arasındakı 95 mm baza məsafəsi dərinlik ölçmələrinin dəqiqliyini artırır. Global Shutter texnologiyası hərəkət zamanı təhrifləri azaldır.</p>
+                    <span class="tech-tag">Stereo kamera</span>
+                </div>
+                <div class="tech-card reveal">
+                    <div class="tech-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 20h8M12 18v2M7 8h4M7 11h7"/></svg>
+                    </div>
+                    <h3>Arduino Uno</h3>
+                    <p>Robotun fiziki hərəkətləri və mexaniki komponentlərinin idarə olunması mikrokontrolleri əsasında təşkil edilmişdir. Hərəkət sistemi iki ədəd DC mühərrik, kameranın baxış istiqaməti isə servomühərriklərlə tənzimlənir.</p>
+                    <span class="tech-tag">İdarəetmə modulu</span>
+                </div>
+                <div class="tech-card reveal">
+                    <div class="tech-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="6" width="18" height="12" rx="2"/><path d="M23 9v6M5 10v4M9 10v4M13 10v4M17 10v4"/></svg>
+                    </div>
+                    <h3>14.8V 4000mAh Li-Po</h3>
+                    <p>Litium-polimer batareya ilə robotun müstəqil enerji mənbəyi təmin edilir. Giriş gərginliyinin DC-DC çevirici vasitəsilə 5 V səviyyəsinə uyğunlaşdırılması elektron komponentlərin tələb olunan enerji ilə təmin edilməsini şərait yaradır.</p>
+                    <span class="tech-tag">Enerji təchizatı</span>
+                </div>
+                <div class="tech-card reveal">
+                    <div class="tech-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <h3>3D çap korpus</h3>
+                    <p>Qurğunun korpusu 3D çap texnologiyası ilə plastik materialdan istehsal edilmişdir. Dizaynında Pixar animasiyasının Wall-E obrazının vizual xüsusiyyətlərindən istifadə olunmuşdur.</p>
+                    <span class="tech-tag">Konstruksiya</span>
+                </div>
+                <div class="tech-card reveal">
+                    <div class="tech-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>
+                    </div>
+                    <h3>IMU modulu</h3>
+                    <p>Hərəkət zamanı istiqamət və hərəkət dəyişiklikləri haqqında əlavə məlumat əldə edilməsinə kömək edir. Robotun məkan koordinatlarını və hərəkət dinamikasını izləyir.</p>
+                    <span class="tech-tag">İnertial sensor</span>
+                </div>
+                <div class="tech-card reveal">
+                    <div class="tech-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+                    </div>
+                    <h3>Servo motorlar</h3>
+                    <p>Kameranın baxış istiqamətinin tənzimlənməsi servomühərriklərlə təmin olunur. Bu, robotun müxtəlif bucaqlardan görüntü əldə etməsini və yarpaq səthindəki morfoloji dəyişikliklərin daha ətraflı araşdırılmasına imkan verir.</p>
+                    <span class="tech-tag">Mexanika</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= AI MODEL ================= -->
+    <section class="section ai-section" id="ai">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">AI Model</span>
+                <h2 class="section-title">Süni intellekt modeli</h2>
+                <p class="section-desc">YOLOv8 arxitekturası əsasında xrizantema bitkisi üzrə ixtisaslaşdırılmış obyekt aşkarlama modeli.</p>
+            </div>
+            <div class="ai-content">
+                <div class="ai-main reveal">
+                    <div class="ai-model-card">
+                        <div class="ai-model-header">
+                            <div class="ai-model-icon">🧠</div>
+                            <h3>YOLOv8 + Transfer Learning</h3>
+                        </div>
+                        <p>YOLOv8 obyekt aşkarlama arxitekturası görüntülərdəki obyektləri müəyyənləşdirir və onların yerləşdiyi sahələri koordinatlarla göstərir. Sürətli emal xüsusiyyəti onu real vaxt rejimində istifadəyə məqsədəuyğun edir. Modelin adaptasiyası üçün Transfer Learning metodundan istifadə edilmişdir — əvvəlcədən böyük həcmli məlumatlar üzərində təlim keçmiş neyron şəbəkəsinin parametrləri ilkin baza kimi götürülüb, daha sonra xrizantema bitkisinə aid xüsusi görüntülər əsasında əlavə təlim həyata keçirilmişdir.</p>
+                    </div>
+                    <div class="ai-classes">
+                        <h4>3 əsas sinif</h4>
+                        <div class="class-tags">
+                            <span class="class-tag class-healthy">Sağlam yarpaqlar</span>
+                            <span class="class-tag class-disease">Xəstəlik əlamətləri</span>
+                            <span class="class-tag class-pest">Planococcus citri (unlu bit)</span>
+                        </div>
+                    </div>
+                    <div class="ai-dataset">
+                        <h4>Dataset</h4>
+                        <p>Açıq internet resurslarından əldə olunmuş təsvirlərlə yanaşı, tədqiqat qrupu tərəfindən real bitkilər üzərində çəkilmiş fotoşəkillərdən istifadə edilmişdir. Datasetin formalaşdırılmasında sağlam yarpaqların vizual xüsusiyyətləri ilə zərərvericilərin təsirinə məruz qalmış yarpaqların əlamətləri fərqləndirilmişdir.</p>
+                    </div>
+                </div>
+                <div class="ai-side reveal">
+                    <div class="ai-feature">
+                        <span class="ai-feature-num">98%</span>
+                        <span class="ai-feature-label">Laboratoriya dəqiqliyi (CNN yanaşması)</span>
+                    </div>
+                    <div class="ai-feature">
+                        <span class="ai-feature-num">4m</span>
+                        <span class="ai-feature-label">RealSense dərinlik diapazonu</span>
+                    </div>
+                    <div class="ai-feature">
+                        <span class="ai-feature-num">6m</span>
+                        <span class="ai-feature-label">Effektiv ölçmə məsafəsi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SYSTEM ARCHITECTURE ================= -->
+    <section class="section arch-section" id="arch">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Sistem arxitekturası</span>
+                <h2 class="section-title">İş prinsipi və proqram təminatı</h2>
+            </div>
+            <div class="arch-timeline">
+                <div class="arch-step reveal">
+                    <div class="arch-step-num">01</div>
+                    <div class="arch-step-content">
+                        <h4>Görüntü toplanması</h4>
+                        <p>Intel RealSense D455 kamera vasitəsilə bitkilərdən stereo görüntülər və dərinlik məlumatları əldə edilir. Video axını real vaxt rejimində emal üçün göndərilir.</p>
+                    </div>
+                </div>
+                <div class="arch-step reveal">
+                    <div class="arch-step-num">02</div>
+                    <div class="arch-step-content">
+                        <h4>Python emalı</h4>
+                        <p>Raspberry Pi 5-də Python dilində hazırlanmış proqram kamera modulundan daxil olan görüntüləri qəbul edir. Hər bir kadr ayrıca emal olunur.</p>
+                    </div>
+                </div>
+                <div class="arch-step reveal">
+                    <div class="arch-step-num">03</div>
+                    <div class="arch-step-content">
+                        <h4>YOLOv8 təhlili</h4>
+                        <p>Süni intellekt modeli təsvirdəki obyektləri müəyyən edir və sinif adları ilə sərhəd çərçivələri (bounding box) yarpaqlardakı zərərverici əlamətlərini işarələyir.</p>
+                    </div>
+                </div>
+                <div class="arch-step reveal">
+                    <div class="arch-step-num">04</div>
+                    <div class="arch-step-content">
+                        <h4>Wi-Fi ötürülməsi</h4>
+                        <p>Emal nəticələri Wi-Fi bağlantısı vasitəsilə veb platformaya ötürülür. Python Django backend-i istifadəçi sorğularını qəbul edir və nəticələri saxlayır.</p>
+                    </div>
+                </div>
+                <div class="arch-step reveal">
+                    <div class="arch-step-num">05</div>
+                    <div class="arch-step-content">
+                        <h4>Detect funksiyası</h4>
+                        <p>İstifadəçi veb platformaya daxil olaraq "Detect" funksiyasını aktivləşdirir. Robot yeni görüntü əldə edir, model təsviri təhlil edir və nəticələr veb səhifəyə ötürülür.</p>
+                    </div>
+                </div>
+                <div class="arch-step reveal">
+                    <div class="arch-step-num">06</div>
+                    <div class="arch-step-content">
+                        <h4>Veb interfeys</h4>
+                        <p>JavaScript vasitəsilə istifadəçiyə ilkin fotoşəkil, aşkarlanmış obyektlərin görüntüləri, sinifləri və bitkinin vəziyyətini xarakterizə edən ümumi status göstərilir. Tarix və saat məlumatları da qeydə alınır.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="arch-tech-stack reveal">
+                <div class="tech-stack-item"><span class="stack-lang">Python</span><span class="stack-role">Backend & AI</span></div>
+                <div class="tech-stack-item"><span class="stack-lang">Django</span><span class="stack-role">Web Framework</span></div>
+                <div class="tech-stack-item"><span class="stack-lang">JavaScript</span><span class="stack-role">Frontend</span></div>
+                <div class="tech-stack-item"><span class="stack-lang">Wi-Fi</span><span class="stack-role">Əlaqə</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= RESULTS ================= -->
+    <section class="section results-section" id="results">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Nəticələr</span>
+                <h2 class="section-title">Sınaq nəticələri</h2>
+            </div>
+            <div class="results-content">
+                <div class="results-info reveal">
+                    <div class="results-location">
+                        <span class="results-icon">📍</span>
+                        <div>
+                            <strong>Zaqatala, Azərbaycan</strong>
+                            <span>Real istixana mühitində sınaqlar</span>
+                        </div>
+                    </div>
+                    <div class="results-location">
+                        <span class="results-icon">🪴</span>
+                        <div>
+                            <strong>Xrizantema bitkisi</strong>
+                            <span>Saksı nümunə, unlu bit zərərvericisi müşahidə olunmuşdur</span>
+                        </div>
+                    </div>
+                    <div class="results-location">
+                        <span class="results-icon">📅</span>
+                        <div>
+                            <strong>Təxminən 3 ay</strong>
+                            <span>Komanda üzvlərinin iştirakı ilə mərhələli sınaq dövrü</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="results-highlight reveal">
+                    <div class="highlight-box">
+                        <div class="highlight-icon">✅</div>
+                        <h3>İlkin sınaqlarda yanlış nəticə yoxdur</h3>
+                        <p>Test nümunələri üzrə yanlış müsbət və yanlış mənfi nəticələrə rast gəlinməmişdir. Bu göstərici seçilmiş modelin və təlim verilənlərinin sınaq mühitində uğurlu işlədiyini təsdiqləyir.</p>
+                    </div>
+                </div>
+                <div class="results-summary reveal">
+                    <p>Aparılan layihələndirmə, proqramlaşdırma və sınaq işləri nəticəsində "AgroVision Bot" adlı mobil robot prototipinin yaradılması yekunlaşdırılmışdır. Qurğuda mexaniki baza, görüntü sensorları, hesablama bloku və süni intellekt alqoritmi bir araya gətirilərək vahid sistem formalaşdırılmışdır. Nəticə etibarilə, yaradılmış prototip bitkilərin vizual durumunun avtomatik nəzarətdə saxlanılması və aşkarlama məlumatlarının rəqəmsal mühitə ötürülməsi üçün real, işlək texniki həll kimi özünü doğrultmuşdur.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= BIOLOGICAL SIGNIFICANCE ================= -->
+    <section class="section bio-section" id="bio">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Bioloji əhəmiyyət</span>
+                <h2 class="section-title">Planococcus citri — Unlu bit</h2>
+            </div>
+            <div class="bio-content">
+                <div class="bio-main reveal">
+                    <p><strong>Planococcus citri</strong> (citrus mealybug / unlu bit) bitki şirəsini soraraq qidalanan zərərverici həşəratdır. Onların ifraz etdiyi yapışqan maddə — <strong>bal şehri (honeydew)</strong> — yarpaq səthində toplanaraq sonradan <strong>kif göbələklərinin</strong> inkişafı üçün əlverişli şərait yarada bilər.</p>
+                    <p>Unlu bitlərin bitki üzərində yaratdığı zədələnmə əlamətləri ağ rəngli mumabənzər örtüyün görünüşü və yarpaq səthində müşahidə olunan anomaliyalar ilə xarakterizə olunur. Bu zərərvericilərin buraxdığı bal şehri isə yarpaq səthində əlavə bioloji fəsadların, o cümlədən kif göbələklərinin inkişafına səbəb ola bilər.</p>
+                    <div class="bio-cards">
+                        <div class="bio-card">
+                            <span class="bio-icon">🍯</span>
+                            <h4>Bal şehri (Honeydew)</h4>
+                            <p>Unlu bitlərin ifraz etdiyi yapışqan maddə yarpaq səthində toplanır və kif göbələklərinin inkişafına səbəb olur.</p>
+                        </div>
+                        <div class="bio-card">
+                            <span class="bio-icon">🍄</span>
+                            <h4>Kif göbələkləri</h4>
+                            <p>Bal şehri üzərində inkişaf edən kif göbələkləri bitkinin fotosintezini məhdudlaşdırır və ümumi sağlamlığa mənfi təsir edir.</p>
+                        </div>
+                        <div class="bio-card">
+                            <span class="bio-icon">🐛</span>
+                            <h4>Unlu bit</h4>
+                            <p>Planococcus citri bitki şirəsi ilə qidalanaraq yarpaqların normal fizioloji funksiyalarına təsir göstərir və inkişaf dəyişikliklərinə səbəb olur.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FUTURE / LIMITATIONS ================= -->
+    <section class="section future-section" id="future">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Məhdudiyyətlər və gələcək</span>
+                <h2 class="section-title">İnkişaf istiqamətləri</h2>
+            </div>
+            <div class="future-grid">
+                <div class="future-card limitations-card reveal">
+                    <h3>⚠️ Məhdudiyyətlər</h3>
+                    <ul class="future-list">
+                        <li>Model yalnız xrizantema bitkisi və Planococcus citri üzrə öyrədilib — başqa bitki növlərində dəqiqlik sübut olunmayıb</li>
+                        <li>Zəif işıqlandırma, kölgə və mühit dəyişiklikləri kadr keyfiyyətinə mənfi təsir edə bilər</li>
+                        <li>Intel RealSense D455 kiçik ölçülü zərərvericilərin uzaq məsafədən aşkarlanmasında çətinlik yarada bilər</li>
+                        <li>Hazırkı testlər əsasən gün işığında həyata keçirilib, qaranlıq şəraitdə performans sınaqdan keçməyib</li>
+                    </ul>
+                </div>
+                <div class="future-card directions-card reveal">
+                    <h3>🚀 Gələcək istiqamətlər</h3>
+                    <ul class="future-list">
+                        <li><strong>Model genişləndirməsi:</strong> Üzümdə mildiu, pomidorda fitoftoroz kimi xəstəliklərə aid təsvirlərin əlavə edilməsi</li>
+                        <li><strong>Sensor spektrinin zənginləşdirilməsi:</strong> Torpaq nəmliyi, temperatur və işıq intensivliyini ölçən vericilərin əlavə olunması</li>
+                        <li><strong>İqtisadi optimallaşdırma:</strong> Daha qənaətcil avadanlıqların seçimi və yığım xərclərinin azaldılması</li>
+                        <li><strong>Əlavə funksiyalar:</strong> Avtomatik suvarma və hədəfli fitosanitar müdaxilə sistemlərinin inteqrasiyası</li>
+                        <li><strong>Təhsil tətbiqi:</strong> Biologiya, informatika və robototexnika dərslərində praktik tədris vasitəsi kimi istifadə</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= REFERENCES ================= -->
+    <section class="section refs-section" id="refs">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">İstifadə olunan ədəbiyyat</span>
+                <h2 class="section-title">Qaynaqlar və mənbələr</h2>
+            </div>
+            <div class="refs-grid">
+                <div class="refs-card reveal">
+                    <h3>Bioloji əsaslandırma</h3>
+                    <ol class="refs-list">
+                        <li>Agrios, G. N. (2005). <em>Plant Pathology</em> (5th ed.). Elsevier Academic Press. ISBN: 978-0-12-044565-3.</li>
+                        <li>Gill, H., Goyal, G., & Gillett-Kaufman, J. <em>Citrus Mealybug, Planococcus citri</em> (Risso) (Insecta: Hemiptera: Pseudococcidae). University of Florida, IFAS Extension.</li>
+                        <li>University of Florida, IFAS Extension. <em>A Guide to Identification of Soft-bodied Citrus Insect Pests</em>.</li>
+                        <li>North Carolina State University Extension. <em>Citrus Mealybug</em>. Plant Disease and Insect Clinic.</li>
+                        <li>Watson, G. (2016). <em>Planococcus citri</em> (citrus mealybug). CABI Compendium. DOI: 10.1079/cabicompendium.45082.</li>
+                    </ol>
+                </div>
+                <div class="refs-card reveal">
+                    <h3>Süni intellekt və texnologiya</h3>
+                    <ol class="refs-list" start="6">
+                        <li>Ghafar, A., Chen, C., Shah, S. A. A., Rehman, Z. U., & Rahman, G. (2024). Visualizing Plant Disease Distribution and Evaluating Model Performance for Deep Learning Classification with YOLOv8. <em>Pathogens</em>, 13(12), 1032. DOI: 10.3390/pathogens13121032.</li>
+                        <li>Miao, Y., Meng, W., & Zhou, X. (2025). SerpensGate-YOLOv8: An enhanced YOLOv8 model for accurate plant disease detection. <em>Frontiers in Plant Science</em>, 15, 1514832. DOI: 10.3389/fpls.2024.1514832.</li>
+                        <li>CABI. <em>Planococcus citri</em> (citrus mealybug). CABI Compendium.</li>
+                        <li>Ultralytics. <em>YOLOv8 Documentation</em>. Rəsmi texniki sənədləşmə.</li>
+                        <li>Intel. <em>Intel RealSense Depth Camera D455 – Product Documentation</em>.</li>
+                        <li>Raspberry Pi Ltd. <em>Raspberry Pi 5 Documentation</em>.</li>
+                        <li>Arduino. <em>Arduino Uno Rev3 – Documentation</em>.</li>
+                        <li>Ultralytics. <em>Train a Model – YOLOv8 Documentation</em>.</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="refs-note reveal">
+                <p><strong>Qeyd:</strong> 1–5-ci mənbələr layihənin bioloji əsaslandırılmasını, 6–9-cu mənbələr süni intellektlə bitki əlamətlərinin aşkarlanmasını, 10–13-cü mənbələr isə texniki quruluşu və proqram təminatını dəstəkləyir.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CONTACT / FOOTER ================= -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="assets/logo.svg" alt="AgroVision Bot logosu" class="footer-logo-icon">
+                        <span>AgroVision Bot</span>
+                    </div>
+                    <p>Avtonom mobil robot platforması ilə bitkilərin sağlamlığını qorumaq və aqrar itkilərini azaltmaq məqsədilə yaradılmış süni intellekt tədqiqat layihəsi.</p>
+                    <div class="footer-links">
+                        <a href="https://github.com/agrovision" target="_blank" rel="noopener" class="footer-link">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                            GitHub
+                        </a>
+                        <a href="https://agrovision.github.io" target="_blank" rel="noopener" class="footer-link">
+                            🌐 agrovision.github.io
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-nav">
+                    <h4>Naviqasiya</h4>
+                    <a href="#about">Haqqında</a>
+                    <a href="#problem">Problem</a>
+                    <a href="#solution">Həll</a>
+                    <a href="#tech">Texnika</a>
+                    <a href="#ai">AI Model</a>
+                    <a href="#results">Nəticələr</a>
+                </div>
+                <div class="footer-contact">
+                    <h4>Əlaqə</h4>
+                    <p>agrovision.github.io</p>
+                    <p>github.com/agrovision</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AgroVision Bot — Bütün hüquqlar qorunur</p>
+                <p>Wall-E Plant Doctor konsepsiyası əsasında hazırlanmışdır</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top -->
+    <button class="back-to-top" id="backToTop" aria-label="Yuxarı qayıt">
+        ↑
+    </button>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
