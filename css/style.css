@@ -279,19 +279,6 @@ button {
     animation: heroFadeUp 1s ease-out;
 }
 
-.hero-badge {
-    display: inline-block;
-    padding: 6px 16px;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 20px;
-    font-size: var(--font-size-xs);
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.9);
-    margin-bottom: var(--spacing-md);
-    backdrop-filter: blur(4px);
-}
-
 .hero-title {
     font-size: var(--font-size-4xl);
     font-weight: 800;
@@ -1734,11 +1721,6 @@ button {
 
     .hero-subtitle {
         font-size: var(--font-size-sm);
-    }
-
-    .hero-badge {
-        font-size: 10px;
-        padding: 4px 12px;
     }
 
     .btn {
